@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder — Draft, live, done</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <p class="eyebrow">§ resume / builder</p>
+        <h1>Draft on the left.<br>It's sealed on the right.</h1>
+        <p class="sub">Type into the form — your resume updates as you go. When it's ready, stamp it into a PDF.</p>
+    </div>
+</header>
+
+<main class="layout">
+
+    <!-- Editor -->
+    <section class="editor" aria-label="Resume details form">
+
+        <div class="editor-scroll">
+
+            <div class="field-group">
+                <p class="group-label">§ 1 — Contact</p>
+
+                <label for="name">Full name</label>
+                <input type="text" id="name" placeholder="Ananya Rajan">
+
+                <div class="field-row">
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="ananya@email.com">
+                    </div>
+                    <div>
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="Chennai, Tamil Nadu">
+            </div>
+
+            <div class="field-group">
+                <p class="group-label">§ 2 — Objective</p>
+                <label for="objective">Career objective</label>
+                <textarea id="objective" placeholder="A one or two line summary of who you are and what you're looking for."></textarea>
+            </div>
+
+            <div class="field-group">
+                <p class="group-label">§ 3 — Education</p>
+                <label for="education">Education</label>
+                <textarea id="education" placeholder="Degree, institution, year — one per line"></textarea>
+            </div>
+
+            <div class="field-group">
+                <p class="group-label">§ 4 — Skills</p>
+                <label for="skills">Skills</label>
+                <textarea id="skills" placeholder="Java, Python, HTML, CSS, SQL"></textarea>
+                <div class="chip-categories" id="chipCategories"></div>
+            </div>
+
+            <div class="field-group">
+                <p class="group-label">§ 5 — Projects</p>
+                <label for="projects">Projects</label>
+                <textarea id="projects" placeholder="Project name — what it does, tools used"></textarea>
+            </div>
+
+            <div class="field-group">
+                <p class="group-label">§ 6 — Experience</p>
+                <label for="experience">Experience</label>
+                <textarea id="experience" placeholder="Role, company, duration — one per line"></textarea>
+            </div>
+
+        </div>
+
+        <div class="editor-actions">
+            <button class="clear-btn" id="clearBtn" type="button">Clear form</button>
+            <p class="live-note"><span class="live-dot"></span> Live preview</p>
+        </div>
+
+    </section>
+
+    <!-- Preview -->
+    <section class="preview" aria-label="Resume preview">
+
+        <div class="paper-wrap">
+            <div id="resume">
+
+                <div class="resume-header">
+                    <h1 id="previewName">Your Name</h1>
+                    <p class="resume-contact">
+                        <span id="previewEmail">email@example.com</span>
+                        <span class="dot">·</span>
+                        <span id="previewPhone">Phone</span>
+                        <span class="dot">·</span>
+                        <span id="previewLocation">Location</span>
+                    </p>
+                </div>
+
+                <div class="resume-content">
+
+                    <div class="resume-block">
+                        <h3><span class="mark">§</span> Career Objective</h3>
+                        <p id="previewObjective">Your career objective will appear here.</p>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3><span class="mark">§</span> Education</h3>
+                        <p id="previewEducation">Your education details will appear here.</p>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3><span class="mark">§</span> Skills</h3>
+                        <p id="previewSkills" class="skills-line">Your skills will appear here.</p>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3><span class="mark">§</span> Projects</h3>
+                        <p id="previewProjects">Your project details will appear here.</p>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3><span class="mark">§</span> Experience</h3>
+                        <p id="previewExperience">Your experience details will appear here.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <button class="seal-btn" id="downloadBtn" type="button">
+            <span class="seal-ring">
+                <span class="seal-label">PDF</span>
+            </span>
+            <span class="seal-text">Download resume</span>
+        </button>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>Built with the Resume Builder — your data stays in this browser tab.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
